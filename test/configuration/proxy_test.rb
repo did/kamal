@@ -28,6 +28,12 @@ class ConfigurationProxyTest < ActiveSupport::TestCase
     assert_raises(Kamal::ConfigurationError) { config.proxy.ssl? }
   end
 
+  test "ssl with tls on demand url and no host" do
+    @deploy[:proxy] = { "ssl" => true, "tls_on_demand_url" => "/check_host" }
+    assert_equal "/check_host", config.proxy.deploy_options[:"tls-on-demand-url"]
+    assert_empty config.proxy.deploy_options[:host]
+  end
+
   test "ssl with both host and hosts" do
     @deploy[:proxy] = { "ssl" => true, host: "example.com", hosts: [ "anotherexample.com" ] }
     assert_raises(Kamal::ConfigurationError) { config.proxy.ssl? }

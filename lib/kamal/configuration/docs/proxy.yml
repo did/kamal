@@ -80,6 +80,14 @@ proxy:
   # will forward them if it is set to `false`.
   forward_headers: true
 
+  # TLS on demand
+  #
+  # Ask this endpoint if a host can get a certificate. It must return a 200 status code
+  # to allow the host. It can be a path of your app or an external URL.
+  #
+  # Requires `ssl: true`. The `host` and `hosts` options must not be set:
+  tls_on_demand_url: /check_host
+
   # Response timeout
   #
   # How long to wait for requests to complete before timing out, defaults to 30 seconds:
